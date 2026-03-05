@@ -1,37 +1,32 @@
-import { Assets as NavigationAssets } from '@react-navigation/elements';
-import { DarkTheme, DefaultTheme } from '@react-navigation/native';
-import { Asset } from 'expo-asset';
-import { createURL } from 'expo-linking';
-import * as SplashScreen from 'expo-splash-screen';
-import * as React from 'react';
-import { useColorScheme } from 'react-native';
-import { Navigation } from './navigation';
-
-Asset.loadAsync([
-  ...NavigationAssets,
-  require('./assets/newspaper.png'),
-  require('./assets/bell.png'),
-]);
-
+// import { Assets as NavigationAssets } from "@react-navigation/elements";
+// import { Asset } from "expo-asset";
+// import { createURL } from "expo-linking";
+// import { Navigation } from "./navigation";
+import { DarkTheme, DefaultTheme } from "@react-navigation/native";
+import * as SplashScreen from "expo-splash-screen";
+import * as React from "react";
+import { Text, useColorScheme, View } from "react-native";
+import { StatusBar } from "expo-status-bar";
+import Navigation from "./screens";
+import { useEffect } from "react";
+import { AuthContextProvider } from "./contexts/AuthContext";
 SplashScreen.preventAutoHideAsync();
-
-const prefix = createURL('/');
 
 export function App() {
   const colorScheme = useColorScheme();
 
-  const theme = colorScheme === 'dark' ? DarkTheme : DefaultTheme
+  const theme = colorScheme === "dark" ? DarkTheme : DefaultTheme;
+  useEffect(() => {
+    const hideSplashScreen = async () => {
+      await SplashScreen.hideAsync();
+    };
 
+    hideSplashScreen();
+  }, []);
   return (
-    <Navigation
-      theme={theme}
-      linking={{
-        enabled: 'auto',
-        prefixes: [prefix],
-      }}
-      onReady={() => {
-        SplashScreen.hideAsync();
-      }}
-    />
+    <AuthContextProvider>
+      <StatusBar style="auto" />
+      <Navigation />
+    </AuthContextProvider>
   );
 }

@@ -6,7 +6,7 @@
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
+    "backgroundColor": "#a281f0",
     "scheme": "reactnativeauthenticationapp",
     "ios": {
       "supportsTablet": true,
